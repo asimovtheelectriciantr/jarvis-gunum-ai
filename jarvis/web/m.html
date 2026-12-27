@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05080d">
+<title>JARVIS Mobil</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/m.css">
+</head>
+<body>
+<header><b>J.A.R.V.I.S</b><span id="who"></span></header>
+
+<section id="pairView" hidden>
+  <div class="eyebrow">KİŞİSEL SUNUCU</div>
+  <h2>Telefonu eşleştir</h2>
+  <p>Adresin kendi sunucunuza ait olduğunu kontrol edin.</p>
+  <code id="pairHost"></code>
+  <p class="muted">Bilgisayarda Kurulum › Telefon › “Eşleştirme kodu” düğmesine bas, çıkan 6 haneli kodu gir.</p>
+  <form id="pairForm">
+    <input name="code" inputmode="numeric" maxlength="6" placeholder="Kod" required>
+    <input name="name" placeholder="Cihaz adı (ör. Redmi)" maxlength="40">
+    <input name="person" placeholder="Adın" maxlength="40">
+    <button class="btn primary">Eşleştir</button>
+  </form>
+  <p class="err" id="pairErr"></p>
+</section>
+
+<main id="mainView" hidden>
+  <div id="sosBox" class="sos-box" hidden>
+    <b>SOS AKTİF</b>
+    <p id="sosInfo"></p>
+    <a class="btn call" href="tel:112">112'yi ara</a>
+    <p class="muted small">Arama senin dokunmanla telefonunun çeviricisinden yapılır. JARVIS kendiliğinden acil arama yapmaz.</p>
+    <button class="btn" id="sosResolve">Çözüldü / iyiyim</button>
+  </div>
+
+  <button id="sosBtn" class="sos">SOS<small>2 saniye basılı tut</small></button>
+  <section class="owner card" id="mobileDay" hidden>
+    <div class="eyebrow" id="mCity">GÜNÜM</div>
+    <h2>Ajandam <button class="btn ghost mini" id="mRefresh">Yenile</button></h2>
+    <p id="mStatus" class="muted small" role="status"></p>
+    <div id="mTasks"></div>
+    <h3>Günlük özet</h3>
+    <div id="mBrief"></div>
+    <p class="muted small">Yalnızca okuma · Kaynakları ve görevleri bilgisayardan yönetin. Yenile, sunucudaki son kayıtları getirir.</p>
+  </section>
+
+  <section class="card">
+    <h3>Güvendeyim kontrolü</h3>
+    <p class="muted small" id="ciInfo">Kurulu kontrol yok.</p>
+    <div class="row">
+      <select id="ciMin"><option value="30">30 dk</option><option value="60" selected>1 saat</option><option value="120">2 saat</option><option value="240">4 saat</option></select>
+      <button class="btn" id="ciSet">Kontrol kur</button>
+      <button class="btn primary" id="ciOk">Güvendeyim</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Konum paylaşımı</h3>
+    <p class="muted small" id="shInfo">Paylaşım kapalı.</p>
+    <div class="row">
+      <select id="shMin"><option value="30">30 dk</option><option value="60" selected>1 saat</option><option value="180">3 saat</option><option value="480">8 saat</option></select>
+      <button class="btn" id="shStart">Süreli paylaş</button>
+      <button class="btn" id="shAlways">Her zaman paylaş</button>
+      <button class="btn ghost" id="shStop">Durdur</button>
+    </div>
+    <p class="muted small">Not: Tarayıcı sayfası kapalıyken veya ekran kilitliyken telefonlar konumu göndermeyi durdurur. Sürekli arka plan paylaşımı için yerel uygulama gerekir.</p>
+  </section>
+
+  <section class="card owner" hidden>
+    <h3>JARVIS’e yaz</h3><p class="muted small">“Hatırlatıcılarım”, “Günlük özet”, “Bilgi ara iklim”</p>
+    <form id="chatForm" class="row"><input id="chatIn" placeholder="Bir konu sorun" maxlength="2000"><button class="btn primary">Gönder</button></form>
+    <div id="chatOut" class="chat-out"></div>
+  </section>
+
+  <section class="card owner" hidden>
+    <h3>Olaylar <button class="btn ghost mini" id="ackBtn">Gördüm</button></h3>
+    <div id="feed"></div>
+  </section>
+
+  <p class="center"><button class="btn ghost mini" id="unpair">Bu telefonun eşleşmesini sil</button></p>
+</main>
+<script src="/static/m.js"></script>
+</body>
+</html>

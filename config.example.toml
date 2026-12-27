@@ -1,0 +1,25 @@
+# Örnek. Gizli değerler eklemeyin. Kendi ayarlarınızı uygulamadan yönetin.
+[server]
+host = "127.0.0.1"
+port = 8765
+
+[privacy]
+mic_enabled = false
+camera_enabled = false
+location_enabled = false
+
+[permissions]
+auto_approve_max_risk = 1
+confirmation_ttl_seconds = 120
+
+[phone]
+enabled = false
+public_host = ""
+
+[notify]
+enabled = false
+quiet_start = "23:00"
+quiet_end = "07:00"
+
+[simulation]
+enabled = false

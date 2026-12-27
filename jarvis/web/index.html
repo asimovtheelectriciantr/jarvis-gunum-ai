@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="jarvis-token" content="__JARVIS_TOKEN__">
+<title>JARVIS — Kontrol Merkezi</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/agenda.css">
+</head>
+<body>
+<div id="sosBanner" class="sos-banner" hidden><b>SOS AKTİF</b> <span id="sosText"></span>
+  <button class="btn" id="btnSosResolve">Çözüldü</button></div>
+<div id="simBanner" class="sim-banner" hidden>SİMÜLASYON MODU — panellerdeki örnek veriler gerçek değildir</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"></div>
+    <div>
+      <div class="brand-name">J.A.R.V.I.S</div>
+      <div class="brand-sub">Kişisel Asistan · 0.3.0</div>
+    </div>
+  </div>
+  <div class="chips" id="chips">
+    <span class="chip" id="chipModel"><i></i>Model</span>
+    <span class="chip" id="chipLink"><i></i>Bağlantı</span>
+    <span class="chip" id="chipMic"><i></i>Mikrofon</span>
+    <span class="chip" id="chipStt"><i></i>Konuşma tanıma</span>
+    <span class="chip" id="chipTts"><i></i>Ses</span>
+  </div>
+  <div class="top-right">
+    <div class="clock" id="clock">--:--</div>
+    <button class="btn primary" id="openDay">Günüm</button>
+    <button class="btn ghost" id="btnLibrary" title="Çevrimdışı bilgi kütüphanesi">Kütüphane</button>
+    <button class="btn ghost" id="btnSetup" title="Telefon, kişiler, kameralar, ESP32, hücresel, hafıza">Kurulum</button>
+    <button class="btn ghost" id="btnAudit" title="İşlem kaydı">Kayıt</button>
+    <button class="btn ghost" id="btnSettings" title="Ayarlar">Ayarlar</button>
+    <button class="btn sosbtn" id="btnSos" title="2 saniye basılı tut">SOS</button>
+    <button class="btn stop" id="btnStop" title="Her şeyi durdur (Esc)">■ DURDUR</button>
+  </div>
+</header>
+
+<div id="alerts" role="alert" hidden></div>
+<main class="grid">
+  <!-- SOL: çekirdek -->
+  <section class="panel core">
+    <div class="panel-head"><h2>Çekirdek</h2><span class="tag" id="stateTag">HAZIR</span></div>
+    <div class="orb-wrap">
+      <canvas id="orb" width="560" height="560" aria-label="Asistan durumu"></canvas>
+      <div class="orb-label" id="orbLabel">Hazır</div>
+    </div>
+    <button class="ptt" id="btnPtt" aria-label="Bas konuş">
+      <span class="ptt-dot"></span><span id="pttText">BAS-KONUŞ</span>
+      <small>basılı tut · Boşluk tuşu</small>
+    </button>
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="tgMic"><span></span>Mikrofon</label>
+      <label class="toggle"><input type="checkbox" id="tgCam"><span></span>Kamera</label>
+      <label class="toggle"><input type="checkbox" id="tgLoc"><span></span>Konum</label>
+    </div>
+    <div class="subhead">Modüller</div>
+    <ul class="modlist" id="modList"></ul>
+  </section>
+
+  <!-- ORTA: sohbet -->
+  <section class="panel chat">
+    <div class="panel-head"><h2>İletişim</h2><span class="muted" id="providerTag"></span></div>
+    <div class="dayBar"><button id="quickPlan">＋ Hatırlatıcı</button><button id="peekPlan">Ajandayı aç</button><button id="quickNews">Günlük özet ↗</button></div>
+    <div class="messages" id="messages" aria-live="polite"></div>
+    <div class="docs" id="docs"></div>
+    <form class="composer" id="composer">
+      <label class="btn ghost icon" title="Belge yükle (PDF, Word, Excel, CSV, metin)">
+        ⎘<input type="file" id="fileInput" hidden
+          accept=".pdf,.docx,.xlsx,.xlsm,.csv,.txt,.md,.json,.log">
+      </label>
+      <textarea id="input" rows="1" placeholder="JARVIS'e yaz… (Enter gönderir, Shift+Enter satır)"></textarea>
+      <button class="btn primary" type="submit">Gönder</button>
+    </form>
+  </section>
+
+  <!-- SAĞ: olaylar ve görevler -->
+  <section class="panel feed">
+    <div class="panel-head"><h2>Olay Akışı</h2>
+      <div class="legend"><b class="k-real">GERÇEK</b><b class="k-inferred">ÇIKARIM</b><b class="k-simulation">SİM</b></div>
+    </div>
+    <div class="events" id="events"></div>
+    <div class="subhead">Aktif Görevler</div>
+    <div class="tasks" id="tasks"><div class="empty">Görev yok</div></div>
+  </section>
+
+  <!-- ALT: modül panelleri -->
+  <section class="panel module" id="panelMap">
+    <div class="panel-head"><h2>God's Eye</h2>
+      <div class="map-tools"><button class="btn ghost mini" id="allowTiles">Harita yükle</button><button class="btn ghost mini" id="trafficBtn" title="Resmî yol/trafik duyuruları (KGM)">Trafik</button><button class="btn ghost mini" id="cityCams" title="Resmî şehir kameraları">Şehir kameraları</button><button class="btn ghost mini" id="mapFit" title="Tümünü göster">⤢</button><button class="btn ghost mini" id="mapExpand" title="Büyüt">⛶</button></div>
+    </div>
+    <div class="module-body map-body">
+      <canvas id="mapCanvas"></canvas>
+      <div class="map-info" id="mapInfo"></div>
+      <div class="map-attr">© OpenStreetMap katkıcıları · ODbL · openstreetmap.org/copyright</div>
+      <div class="city-cam" id="cityCamView" hidden>
+        <div class="cc-bar"><span id="ccTitle"><b>Kahramanmaraş Büyükşehir Belediyesi</b> · resmî şehir kameraları · yalnızca izleme (algılama/kayıt yok)</span>
+          <span><button class="btn ghost mini" id="ccWindow">Ayrı pencerede aç</button><button class="btn ghost mini" id="ccClose">Haritaya dön</button></span></div>
+        <iframe id="ccFrame" title="Şehir kameraları" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+        <div class="cc-note">Görüntü gelmezse belediye sitesi gömülmeye izin vermiyor olabilir: “Ayrı pencerede aç”ı kullan.</div>
+      </div>
+    </div>
+  </section>
+  <section class="panel module" id="panelCam">
+    <div class="panel-head"><h2>Kameralar</h2><span class="muted" id="camSummary"></span></div>
+    <div class="module-body cam-body">
+      <div class="cam-grid" id="camGrid"></div>
+      <div class="cam-events" id="camEvents"></div>
+    </div>
+  </section>
+  <section class="panel module" id="panelDev">
+    <div class="panel-head"><h2>Cihazlar</h2></div>
+    <div class="module-body">
+      <div id="sysInfo" class="sysinfo">Bilgisayar durumu yükleniyor…</div>
+      <ul class="devlist" id="devList"></ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="dlg confirm" id="delay"><h3>Ertele</h3><label>Dakika <input id="delayInput" type="number" min="1" max="43200" required></label><div class="dlg-actions"><button class="btn" id="delayClose">Vazgeç</button><button class="btn primary" id="applyDelay">Ertele</button></div></dialog>
+<dialog id="day" class="dlg" aria-labelledby="dayHeading">
+  <header class="dayHead">
+    <div><small id="dayDate"></small><h2 id="dayHeading">Günüm</h2></div>
+    <button id="dayClose" class="btn ghost">Kapat</button>
+  </header>
+  <nav class="tabs" id="dayTabs">
+    <button data-page="plan">Hatırlatıcılar</button><button data-page="news">Günlük özet</button><button data-page="prefs">Tercihler</button>
+  </nav>
+  <div id="dayMsg" role="status"></div>
+  <div class="dayScroll">
+    <section id="plan" class="dayGrid">
+      <div>
+        <div class="sectionTitle"><h3>Ajandam</h3><span id="planCount"></span></div>
+        <div id="planItems"></div>
+        <details><summary>Son tamamlanan ve iptal edilenler</summary><div id="planOld"></div></details>
+      </div>
+      <form class="dayCard" id="planForm">
+        <h3 id="planMode">Yeni hatırlatıcı</h3>
+        <div class="samples" id="planSamples"><button type="button">Günlük iş</button><button type="button">Ders</button><button type="button">Randevu</button><button type="button">Yolculuk</button></div>
+        <label>Ne hatırlatayım?<input id="planTitle" required maxlength="200" placeholder="Ör. Projeyi teslim et"></label>
+        <label>Bilgisayarın yerel saati<input type="datetime-local" id="planWhen" required></label>
+        <label>Tekrar<select id="planRepeat"><option value="once">Tek sefer</option><option value="daily">Her gün</option><option value="weekdays">Hafta içi</option><option value="weekly">Her hafta aynı gün</option><option value="yearly">Her yıl aynı tarih</option></select></label>
+        <label>Kontrol listesi · isteğe bağlı<textarea id="planList" rows="3" placeholder="Her satıra bir madde yazın"></textarea></label>
+        <div class="row"><button class="btn primary" id="planSave">Kaydet</button><button class="btn ghost" type="reset">Temizle</button></div>
+        <p class="hint">Uygulama açıkken bildirim alırsınız. Kapalıyken geçen saatler ilk açılışta kontrol edilir.</p>
+      </form>
+    </section>
+    <section id="news" hidden>
+      <form id="newsSearch" class="row"><input type="search" id="dayQuery" maxlength="160" placeholder="Yayınlarda ve yerel belgelerde ara" aria-label="Konu"><button class="btn">Ara</button><button type="button" id="newsReload" class="btn primary">Şimdi yenile</button></form>
+      <div id="summaryStrip"></div>
+      <div class="newsGrid" id="dayNews"></div>
+    </section>
+    <section id="prefs" hidden>
+      <form id="daySettings">
+        <div class="dayGrid">
+          <div>
+            <h3>Kaynaklarım</h3>
+            <p class="hint">Yenileme yalnızca seçili yayınları okur. Arama sözcükleri ve belgeler bilgisayarınızda kalır.</p>
+            <div id="newsSources"></div>
+            <p class="hint">TCMB gösterge kurları yatırım tavsiyesi içermez. Hava verileri Open-Meteo kişisel kullanımı içindir.</p>
+          </div>
+          <div class="dayCard">
+            <h3>Zaman ve bölge</h3>
+            <label>İl<select id="dayCity"></select></label>
+            <p class="hint">Hava için yalnız il merkezinin yaklaşık koordinatı kullanılır. Cihaz konumuna gerek yok.</p>
+            <label class="line"><input type="checkbox" id="dayDaily">Her gün otomatik özet al</label>
+            <label>Yerel saat<input type="time" id="dayHour" required></label>
+            <h4>Bölgesel bildirimler</h4>
+            <div id="regionAlerts"></div>
+            <p class="hint">Seçilen kaynaklar 30 dakikada bir kontrol edilir. İlk okuma kayıtları tanır, sonraki yeni kayıtlar bildirilir. Canlı kaza veya acil uyarı sistemi değildir.</p>
+            <label class="line"><input id="dayPhone" type="checkbox">Kendi ntfy kanalıma da bildir</label>
+            <p class="hint" id="phoneHint"></p>
+          </div>
+        </div>
+        <button class="btn primary" id="daySave">Tercihleri kaydet</button>
+      </form>
+    </section>
+  </div>
+</dialog>
+<!-- Ayarlar -->
+<dialog id="dlgSettings" class="dlg">
+  <form method="dialog" id="settingsForm">
+    <h3>Ayarlar</h3>
+    <div class="form-grid">
+      <label>Hitap adı<input name="assistant.user_name" maxlength="40"></label>
+      <label>Cevap uzunluğu
+        <select name="assistant.verbosity"><option value="kisa">Kısa</option><option value="normal">Normal</option><option value="ayrintili">Ayrıntılı</option></select></label>
+      <label class="wide">Model sırası (ilk çalışan kullanılır)
+        <select name="llm.order">
+          <option value="ollama">Ollama (yerel, ücretsiz)</option>
+          <option value="ollama,anthropic">Ollama → Anthropic API</option>
+          <option value="anthropic,ollama">Anthropic API → Ollama</option>
+          <option value="anthropic">Anthropic API (ücretli)</option>
+          <option value="openai_compat">OpenAI uyumlu uç nokta</option>
+          <option value="simulation">SİMÜLASYON modeli</option>
+        </select></label>
+      <label>Yedeğe geçiş<select name="llm.allow_fallback"><option value="true">Açık (bildirerek)</option><option value="false">Kapalı</option></select></label>
+      <label>Ollama adresi<input name="llm.ollama.base_url"></label>
+      <label>Ollama modeli<input name="llm.ollama.model"></label>
+      <label>Anthropic modeli<input name="llm.anthropic.model"></label>
+      <label>OpenAI uyumlu adres<input name="llm.openai_compat.base_url" placeholder="http://127.0.0.1:1234/v1"></label>
+      <label>OpenAI uyumlu model<input name="llm.openai_compat.model"></label>
+      <label>Konuşma tanıma<select name="voice.stt"><option value="whisper">Whisper (yerel)</option><option value="none">Kapalı</option></select></label>
+      <label>Whisper modeli<select name="voice.whisper_model"><option>tiny</option><option>base</option><option>small</option><option>medium</option><option>large-v3</option></select></label>
+      <label>Ses motoru<select name="voice.tts"><option value="browser">Tarayıcı / Windows sesi</option><option value="piper">Piper (yerel nöral)</option><option value="sapi">Windows SAPI</option><option value="none">Kapalı</option></select></label>
+      <label>Sesli cevap<select name="voice.speak_replies"><option value="true">Açık</option><option value="false">Kapalı</option></select></label>
+      <label class="wide">piper.exe yolu<input name="voice.piper_exe" placeholder="piper.exe konumu"></label>
+      <label class="wide">Piper ses modeli (.onnx)<input name="voice.piper_model"></label>
+    </div>
+    <p class="muted" id="secretInfo"></p>
+    <div class="sim-row">
+      <label class="toggle"><input type="checkbox" id="tgSim"><span></span>Simülasyon olayları</label>
+      <small class="muted">Açıkken paneller örnek veriyle çalışır ve her yerde SİMÜLASYON yazar.</small>
+    </div>
+    <div class="danger-zone">
+      <b>Veri</b>
+      <button type="button" class="btn ghost" data-wipe="history">Geçmişi sil</button>
+      <button type="button" class="btn ghost" data-wipe="documents">Belgeleri sil</button>
+      <button type="button" class="btn ghost" data-wipe="audit">Kaydı sil</button>
+      <button type="button" class="btn danger" data-wipe="all">Tümünü sil</button>
+    </div>
+    <div class="dlg-actions">
+      <span class="muted" id="settingsMsg"></span>
+      <button class="btn ghost" value="cancel">Kapat</button>
+      <button class="btn primary" id="btnSaveSettings" value="default">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Kurulum -->
+<dialog id="dlgSetup" class="dlg setup-dlg">
+  <h3>Kurulum</h3>
+  <nav class="tabs" id="setupTabs">
+    <button data-tab="phone" class="active">Telefon & Bildirim</button>
+    <button data-tab="contacts">Kişiler</button>
+    <button data-tab="geofences">Güvenli bölgeler</button>
+    <button data-tab="cameras">Kameralar</button>
+    <button data-tab="esp32">ESP32-C3</button>
+    <button data-tab="cellular">Hücresel modül</button>
+    <button data-tab="memory">Hafıza</button>
+    <button data-tab="deliveries">Teslim kaydı</button>
+  </nav>
+  <div class="tab-body" id="setupBody"></div>
+  <div class="dlg-actions"><span class="muted" id="setupMsg"></span><button class="btn ghost" id="btnCloseSetup">Kapat</button></div>
+</dialog>
+
+<!-- Kütüphane -->
+<dialog id="dlgLibrary" class="dlg setup-dlg">
+  <h3>Çevrimdışı Kütüphane</h3>
+  <p class="muted">Kendi belgelerini bir klasör olarak ekle; JARVIS içlerinde tam metin arar (çevrimdışı). Wikipedia için bilgisayarında <code>kiwix-serve</code> çalıştırıp adresini ekle; "Wikipedia'da ara" ile açılır.</p>
+  <div class="row"><input id="libQuery" placeholder="Kütüphanede ara: ör. transformatör nedir, su arıtma, güneş paneli" style="flex:1"><button class="btn primary" id="libSearchBtn">Ara</button></div>
+  <div id="libResults" class="lib-results"></div>
+  <h4>Kaynaklar</h4>
+  <div id="libSources" class="elist"></div>
+  <div class="row"><input id="libFolder" placeholder="Yerel belge klasörünün tam yolu" style="flex:1"><button class="btn" id="libAddFolder">Klasör ekle ve tara</button></div>
+  <div class="row"><input id="libKiwix" placeholder="Kiwix adresi (ör. http://127.0.0.1:8080)" style="flex:1"><button class="btn" id="libAddKiwix">Kiwix ekle</button></div>
+  <p class="muted" id="libMsg"></p>
+  <div class="dlg-actions"><button class="btn ghost" id="btnCloseLibrary">Kapat</button></div>
+</dialog>
+
+<!-- Onay -->
+<dialog id="dlgConfirm" class="dlg confirm">
+  <h3>Onay gerekiyor</h3>
+  <p id="confirmText"></p>
+  <p class="muted" id="confirmMeta"></p>
+  <div class="dlg-actions">
+    <button class="btn ghost" id="btnReject">Reddet</button>
+    <button class="btn danger" id="btnApprove">Onayla</button>
+  </div>
+</dialog>
+
+<!-- İşlem kaydı -->
+<dialog id="dlgAudit" class="dlg wide-dlg">
+  <h3>İşlem kaydı</h3>
+  <div class="audit" id="auditList"></div>
+  <div class="dlg-actions"><button class="btn ghost" id="btnCloseAudit">Kapat</button></div>
+</dialog>
+
+<script src="/static/app.js"></script>
+<script src="/static/modules.js"></script>
+<script src="/static/agenda.js"></script>
+</body>
+</html>

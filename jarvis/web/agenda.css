@@ -1,0 +1,77 @@
+/* Günüm · yerel masaüstü */
+:root { --muted:#9ab1c5; color-scheme:dark; }
+[hidden] {display:none!important}
+.brand {flex-shrink:0}
+.top-right,.topbar {flex-wrap:wrap;gap:8px}
+.topbar .btn {padding:7px 11px}
+.panel {min-width:0}
+.localText .content, #chatOut {white-space:pre-wrap;overflow-wrap:anywhere}
+.k-local {color:var(--ok)}
+.dayBar {display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);background:#10233788}
+.dayBar button,.taskActions button,#dayNews button,.samples button,#alerts button {background:none;border:none;cursor:pointer;color:var(--accent);font-size:13px;padding:5px}
+.dayBar button {white-space:nowrap}
+.dayBar button:hover,.taskActions button:hover,.samples button:hover,#alerts button:hover {color:white}
+#peekPlan {text-align:left;color:#aec6da;overflow:hidden;text-overflow:ellipsis;flex:1}
+#alerts {max-height:125px;overflow:auto;background:#3b2d13;flex-shrink:0}
+.alertItem {display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffc24b44;padding:5px 16px}
+#alerts button {text-align:left;font-weight:600;font-size:15px;color:#ffda8e}
+#alerts [data-seen] {color:#fff;white-space:nowrap}
+#day {width:min(960px,96vw);height:min(770px,94vh);max-height:94vh;padding:0;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#0c1c2e,#09121f 47%);font-size:15px}
+#day[open] {display:flex;flex-direction:column}
+.dayHead,.sectionTitle {display:flex;justify-content:space-between;align-items:center}
+.dayHead {padding:20px 26px 8px}
+.dayHead h2 {margin:0;font-size:28px;letter-spacing:-.5px}
+#day small,#day .hint,#day details,#planCount {color:var(--muted);font-size:13px;display:block}
+#day details summary {cursor:pointer;padding:5px 0}
+#day .tabs {padding-inline:16px;margin:0}
+#day .tabs button {font-size:15px;padding:11px 14px;font-weight:600}
+#dayMsg:not(:empty){margin:12px 26px 0;background:#143246;color:#bcecff;padding:10px 14px;font-size:14px;border-radius:8px}
+#dayMsg.problem:not(:empty){color:#ffbebe;background:#421c27}
+.dayScroll {overflow:auto;padding:22px 26px 30px;overscroll-behavior:contain;scrollbar-gutter:stable;flex:1}
+.dayGrid,.newsGrid {display:grid;grid-template-columns:1.16fr 1fr;gap:24px;align-items:start}
+.dayGrid>* {min-width:0}
+#day h3,#day h4 {font:600 17px var(--sans);letter-spacing:normal;text-transform:none;color:#ecf6ff;margin:0 0 10px}
+#day h4 {font-size:16px;margin-top:16px}
+.dayCard,.taskCard,.newsGrid article,.dayEmpty {background:#102033;border:1px solid #213b54;padding:18px;border-radius:12px;overflow-wrap:anywhere}
+.dayCard {background:#0e1c2d}
+.dayCard label {display:block;font-size:14px;color:#c2d6e5;margin:12px 0}
+#day input:not([type=checkbox]),#day textarea,#day select,#delayInput {background:#060f19;border:1px solid #30506b;padding:10px;border-radius:7px;width:100%;display:block;margin-top:6px;min-width:0;font-size:15px;resize:vertical}
+#day input:focus,#day textarea:focus,#day select:focus {outline:2px solid var(--accent);outline-offset:1px}
+#day .line {display:flex;align-items:center;gap:8px;margin:0;padding:6px 0;cursor:pointer;color:#d6e6f4}
+#day .line:has(:disabled) {opacity:.55}
+#day .line:has(:checked) {color:var(--accent)}
+#day input[type=checkbox] {width:17px;height:17px;flex-shrink:0;accent-color:var(--accent)}
+#day .hint {margin:10px 0;line-height:1.55}
+.samples,.taskActions {display:flex;flex-wrap:wrap;gap:5px}
+.samples button {border:1px solid var(--line-strong);padding:4px 8px;border-radius:8px}
+#planForm {position:sticky;top:0}
+#day #daySave {z-index:2}
+#day .btn {min-height:38px}
+.taskCard {padding:14px 16px;margin:0 0 12px}
+.taskCard.waiting {border-color:#e0b451;background:#2d261b}
+.taskCard.waiting small:first-child {color:#ffd070}
+#day strong {display:block;font-size:17px;margin:4px 0 9px}
+.taskActions {border-top:1px solid var(--line);margin:10px -4px -4px;padding-top:6px}
+.taskActions button:last-child {color:#ff9aab;margin-left:auto}
+.taskActions button:first-child {color:#74ebc4}
+#daySave {position:sticky;bottom:0;background-color:#123048;box-shadow:0 0 0 5px #09121f;margin-top:14px}
+#panelDev .module-body {display:block;overflow:auto}
+#panelDev .devlist {overflow:visible}
+.core {overflow:auto}
+#modList {overflow:visible}
+#orb {width:clamp(128px,20vh,210px);height:clamp(128px,20vh,210px)}
+#day .dayGrid {padding-bottom:4px}
+#newsSearch {margin-top:0}
+#newsSearch #dayQuery {flex:1;min-width:160px;margin:0}
+#summaryStrip {display:grid;gap:6px;padding:14px 18px;background:#163245;border-radius:12px;margin-bottom:14px;color:#b4ebff;font-size:14px;overflow-wrap:anywhere}
+#summaryStrip span {color:#dae4f0}
+.newsGrid {gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#day .newsGrid h4 {margin:0 0 4px;color:#8be1ff}
+.headline {border-top:1px solid var(--line);padding:12px 0 2px;margin-top:9px}
+.headline small {margin-top:5px}
+.headline summary {color:var(--accent)}
+.note {color:#ffcc7a;font-size:14px;margin:10px 0 0}
+@media(max-width:1330px){.topbar .chips{display:none}.topbar{justify-content:space-between}.grid{grid-template-columns:260px minmax(350px,1fr) 280px}}
+@media(max-height:820px) and (min-width:1100px){.grid{grid-template-rows:minmax(0,1fr) 205px}.orb-wrap{max-height:155px}#orb{width:134px;height:134px}.core{overflow:auto}}
+@media(max-width:1150px){body{overflow:auto}.grid{display:flex;flex-direction:column;overflow:visible}.panel{flex:none}.chat{order:-2;height:72vh}.feed{height:350px}.core{max-height:570px}.module{height:280px}.top-right{flex:1;justify-content:flex-end}}
+@media(max-width:760px){.dayGrid,.newsGrid,.cols,.form-grid{grid-template-columns:minmax(0,1fr)}.form-grid .wide{grid-column:1}.dayHead,.dayScroll{padding:14px}.dayHead h2{font-size:22px}#day .tabs button{font-size:13px;padding:10px 6px}#day .tabs{padding:0 8px}#dayMsg:not(:empty){margin:8px 12px 0}.top-right{flex-basis:100%;justify-content:flex-start}.clock{display:none}.dayBar{gap:2px;padding:6px}.dayBar button{font-size:12px}#planForm{grid-row:1;position:static}.map-tools{flex-wrap:wrap}.dayCard,.newsGrid article{padding:14px}.grid{padding:8px}}

@@ -1,0 +1,13 @@
+tunnel: TUNNEL-UUID
+credentials-file: 'KIMLIK_DOSYASININ_TAM_YOLU'
+ingress:
+  - hostname: asistan.example.com
+    service: http://127.0.0.1:8787
+    originRequest:
+      httpHostHeader: asistan.example.com
+      access:
+        required: true
+        teamName: TAKIM_KISA_ADI
+        audTag:
+          - UYGULAMA_AUD
+  - service: http_status:404

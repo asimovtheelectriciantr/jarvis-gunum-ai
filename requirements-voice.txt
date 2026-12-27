@@ -1,0 +1,7 @@
+# Aşama 1 — ses (isteğe bağlı ama önerilir)
+numpy>=1.26
+sounddevice>=0.4.6      # mikrofon (bas-konuş)
+faster-whisper>=1.0     # yerel konuşma tanıma; ilk kullanımda model indirir
+pyttsx3>=2.90           # yalnızca "sapi" ses motoru seçilirse gerekir
+# Piper yerel nöral ses (isteğe bağlı, GPL-3.0). Kurup ayarlarda "piper" seçin:
+#   pip install piper-tts
